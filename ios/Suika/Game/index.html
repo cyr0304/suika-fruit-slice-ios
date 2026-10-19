@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101b17"><meta name="description" content="一刀，鲜活。写实 3D 水果、顺滑刀光与爽快连斩，打开即玩的切水果游戏。">
+  <title>SUIKA 西瓜 · 一刀，鲜活</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./records.css">
+<link rel="stylesheet" href="./ios.css"></head>
+<body>
+  <main id="app" class="menu-mode">
+    <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+    <canvas id="scene" aria-label="3D 水果游戏画面"></canvas>
+    <canvas id="effects" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="SUIKA 西瓜首页"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 15a16 16 0 0 0 30 0Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="m10 18 20 0a11 11 0 0 1-20 0" fill="currentColor"/><path d="M8 7 31 28" stroke="#101b17" stroke-width="4"/><path d="M8 5 33 28" stroke="currentColor" stroke-width="2"/></svg><span>SUIKA<small>西瓜 · 切水果</small></span></a>
+      <div class="top-actions"><button class="icon-button" id="records" aria-label="历史记录" title="历史记录"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.5 9A8 8 0 1 1 4 15M12 7v5l3 2"/></svg></button><span class="edition">THE FRESH CUT / 01</span><button class="icon-button" id="sound" aria-label="关闭声音" title="声音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-6 4H2v6h3l6 4V5Zm4 3a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button class="icon-button" id="settings" aria-label="游戏设置" title="设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></svg></button><button class="icon-button hidden" id="pause" aria-label="暂停游戏" title="暂停（空格）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></div>
+    </header>
+    <section id="home" class="home panel">
+      <div class="eyebrow"><span class="live-dot"></span> FRESH FRUIT. SHARP INSTINCT.</div>
+      <h1>一刀，<br><em>鲜活。</em></h1>
+      <p class="intro">划开夏天，切出好手感。<br>让每一次连斩，都恰到好处。</p>
+      <div class="start-row"><button class="primary-button" id="start">开始切水果 <span aria-hidden="true">↗</span></button><span class="best-caption">个人最佳<strong id="home-best">0000</strong></span></div>
+      <div class="home-instructions"><span class="mouse-mark" aria-hidden="true"></span><span>按住鼠标划动 / 触屏滑动<small>一刀多果有奖励 · 小心炸弹 · 三次失误结束</small></span></div>
+    </section>
+    <div id="fruit-caption" class="fruit-caption"><span class="caption-line"></span><span>01 / WATERMELON<small>果皮、果肉，还有切开的满足感。</small></span></div>
+    <footer id="home-footer"><span>JUST ONE MORE SLICE.</span><span>3D 水果 <i>·</i> 连斩时刻 <i>·</i> 无尽挑战</span><button id="howto">玩法说明 <span>↗</span></button></footer>
+    <section id="hud" class="hud hidden" aria-label="游戏状态">
+      <div class="score-block"><span class="hud-label">SCORE / 得分</span><strong id="score">0</strong><span id="multiplier" class="multiplier">×1</span></div>
+      <div class="hud-center"><span id="level-label">第一波 · 热身</span><div class="level-track"><i id="level-progress"></i></div><span id="timer">00:00</span></div>
+      <div class="lives-block"><span class="hud-label">保持新鲜</span><div id="lives" aria-label="剩余生命 3"><i></i><i></i><i></i></div></div>
+    </section>
+    <div id="streak-wrap" class="streak-wrap hidden"><span>连切 <b id="streak">0</b></span><div><i id="streak-fill"></i></div><small>持续切中，积累倍率</small></div>
+    <div id="party-banner" class="party-banner hidden" role="status"><strong id="party-title">水果派对</strong><span id="party-detail">准备连斩</span><div><i id="party-progress"></i></div></div>
+    <div id="toast" class="toast" role="status"></div>
+    <div id="combo" class="combo" aria-live="polite"><small id="combo-kicker">NICE CUT</small><strong id="combo-title">三连斩</strong><span id="combo-sub">一刀三果 · 额外奖励</span></div>
+    <div id="game-hint" class="game-hint hidden">按住划动切水果 <span>顶部按钮暂停</span></div>
+    <div id="damage-flash" aria-hidden="true"></div>
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <section id="records-modal" class="modal records-modal hidden" role="dialog" aria-modal="true" aria-labelledby="records-title">
+        <div class="records-heading"><div><span class="eyebrow">EVERY CUT COUNTS</span><h2 id="records-title">每一刀，都算数。</h2></div><button class="icon-button" id="close-records" aria-label="关闭历史记录">✕</button></div>
+        <div class="record-cards"><div><span>已存档局数</span><strong id="records-total">0</strong></div><div><span>最高得分</span><strong id="records-best">0</strong></div><div><span>累计切中</span><strong id="records-fruits">0</strong></div><div><span>累计时长</span><strong id="records-time">00:00</strong></div></div>
+        <div class="records-table-wrap"><table class="records-table"><thead><tr><th>开始时间</th><th>状态</th><th>得分</th><th>时长</th><th>切中</th><th>最高连斩</th><th>漏果 / 炸弹</th><th>完美斩</th></tr></thead><tbody id="records-body"></tbody></table></div>
+        <div class="records-bottom"><div class="records-exports"><button id="export-csv">导出 CSV ↗</button><button id="export-json">导出 JSON ↗</button></div><div class="records-pagination"><button id="records-prev" aria-label="上一页">←</button><span id="records-page">1 / 1</span><button id="records-next" aria-label="下一页">→</button></div></div>
+        <p id="records-message" role="status">记录只保存在当前设备。</p>
+      </section>
+      <section id="pause-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title"><span class="eyebrow">TAKE A BREATH</span><h2 id="pause-title">留一点余味。</h2><p>水果等你，手感继续。</p><button class="primary-button" id="resume">继续游戏 <span>↗</span></button><button class="text-button" id="restart-pause">重新开始</button><button class="text-button muted" id="back-home">返回首页</button></section>
+      <section id="result-modal" class="modal result-modal hidden" role="dialog" aria-modal="true" aria-labelledby="result-title"><span class="eyebrow" id="result-kicker">FRESHLY SLICED</span><h2 id="result-title">好刀法。</h2><span class="hud-label">本局得分</span><strong id="final-score">0</strong><div class="result-stats"><span>切中水果<b id="final-fruits">0</b></span><span>最高连斩<b id="final-combo">0</b></span><span>坚持时间<b id="final-time">00:00</b></span></div><p id="result-detail"></p><button class="text-button" id="result-records">查看本局与历史记录 ↗</button><button class="primary-button" id="again">再切一局 <span>↗</span></button><button class="text-button" id="result-home">返回首页</button></section>
+      <section id="settings-modal" class="modal settings-modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title"><span class="eyebrow">MAKE IT YOURS</span><h2 id="settings-title">你的节奏。</h2><label class="setting-row"><span>音量<small>切割音效与刀风</small></span><input id="volume" type="range" min="0" max="100" value="65" aria-label="音量"></label><label class="setting-row"><span>轻柔特效<small>减少震屏、闪光与粒子</small></span><input id="gentle" type="checkbox" role="switch"></label><label class="setting-row"><span>连斩慢动作<small>高连斩时短暂放慢水果</small></span><input id="slowmo-setting" type="checkbox" role="switch" checked></label><button class="primary-button" id="close-settings">完成 <span>✓</span></button></section>
+      <section id="help-modal" class="modal help-modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title"><span class="eyebrow">A LITTLE SLICE OF JOY</span><h2 id="help-title">刀起，果落。</h2><ol><li><b>划过水果</b><span>用手指滑动，刀光经过就能切开。</span></li><li><b>一刀多果</b><span>同一刀切中 3 / 5 个水果，触发连斩奖励。连续切中还能积累最高 ×4 倍率。</span></li><li><b>完美西瓜斩</b><span>切过西瓜中心，额外获得 15 分。</span></li><li><b>守住三颗心</b><span>漏掉水果或切中炸弹扣一颗心。每 20 秒难度提升，波次之间会有喘息。</span></li><li><b>水果派对</b><span>每 40 秒开启 7 秒水果雨，提前 3 秒提醒。派对无炸弹，派对水果漏掉不扣心，放开手脚刷连斩！</span></li></ol><button class="primary-button" id="close-help">准备好了 <span>↗</span></button></section>
+    </div>
+    <div id="loading" class="loading"><span class="loader-mark"></span><strong>SUIKA</strong><span id="loading-message">正在唤醒新鲜感…</span></div>
+    <div id="error" class="error hidden" role="alert"><strong>画面暂时没能启动</strong><p id="error-message">请使用支持 WebGL 的 Edge 或 Chrome，开启硬件加速后重试。</p><button class="primary-button" onclick="location.reload()">重新加载 ↗</button></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body></html>

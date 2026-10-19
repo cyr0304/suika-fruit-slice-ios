@@ -1,0 +1,27 @@
+name: Build iPhone IPA (requires local signing)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - name: Checkout selected revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Compile device app and validate unsigned IPA
+        run: bash ios/build-unsigned.sh
+      - name: Upload IPA and public build diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Suika-1.3.0-iPhone-unsigned
+          path: |
+            ios/build/Suika-1.3.0-unsigned.ipa
+            ios/build/CHECKSUMS.sha256
+            ios/build/xcodebuild.log
+          retention-days: 7
+          if-no-files-found: warn

@@ -1,0 +1,6 @@
+ios/build/
+*.xcuserstate
+xcuserdata/
+*.p12
+*.mobileprovision
+*.ipa

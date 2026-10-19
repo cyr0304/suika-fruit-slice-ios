@@ -1,0 +1,5 @@
+html.ios-app,html.ios-app body{overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+.ios-app button{touch-action:manipulation}.ios-app .icon-button svg{pointer-events:none}
+.ios-app .icon-button{min-width:40px;min-height:40px}.ios-app .records-table-wrap{-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+@media(hover:none){.ios-app .icon-button:hover{transform:none}}
+@media(max-width:360px){.ios-app .top-actions{gap:5px}.ios-app .game-mode .brand{gap:4px}.ios-app .game-mode .brand>span{font-size:14px}}
