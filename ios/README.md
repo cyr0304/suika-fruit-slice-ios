@@ -1,6 +1,8 @@
 # 西瓜切水果 iOS 1.3.0
 
-这是 iOS 工程与云端构建流程，**不是已生成、已签名或已验证的安装包**。本次准备环境为 Windows，没有 Xcode；尚未运行云端编译或 iPhone 实测。目标设备为 iOS / iPadOS 16.0 及以上。
+已于 2026-10-19 使用 GitHub 云端 Mac / Xcode 编译成功，生成 **待签名 IPA**，程序结构、游戏资源和压缩包校验通过。目标设备为 iOS / iPadOS 16.0 及以上。尚未签名安装，也未在真实 iPhone 上验证。
+
+构建记录：https://github.com/cyr0304/suika-fruit-slice-ios/actions/runs/39195788638 。对应源码提交为 `e586ade55e3cc2203e190382e108649d63eb164e`，后续文档更新不改变此安装包。
 
 沿用 1.3.0 的 3D 切水果、连斩、每 40 秒水果派对和历史记录。原生 UIKit / WKWebView 加载随包资源，资源不依赖网站服务器。记录和设置使用固定应用内地址的持久化 WKWebsiteDataStore，正常游戏每两秒保存检查点。记录导出对接 iOS 分享菜单，可选择“存储到文件”。应用进入后台时请求暂停并存检查点。
 
@@ -30,7 +32,7 @@
 
 在 Mac 上可直接打开 `ios/Suika.xcodeproj`，或运行 `bash ios/build-unsigned.sh`。有旧 `ios/build/Payload` 时构建脚本会拒绝覆盖，应先保存旧产物，再使用干净的工作副本。源码校验：`python3 ios/verify-package.py --source-only`。
 
-当前必须继续完成的验证：Xcode 编译、真实 WKWebView 下的自定义资源地址与本地存储、iOS 分享导出、后台暂停和终止恢复、横竖屏安全区域、真机音效/震动/性能。桌面浏览器触屏模拟不能代替这些验证。
+当前必须继续完成的验证：签名安装、真实 WKWebView 下的自定义资源地址与本地存储、iOS 分享导出、后台暂停和终止恢复、横竖屏安全区域、真机音效/震动/性能。桌面浏览器触屏模拟和 Xcode 编译不能代替这些验证。
 
 参考：
 
